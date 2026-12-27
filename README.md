@@ -54,6 +54,7 @@ the public lookup providers and OpenStreetMap used by the tools. `public/_header
 adds HSTS for this host, frame protection, MIME protection and browser feature limits
 on the static host. Verify headers on the deployed domain after hosting changes.
 
-The scoped selector-parser override keeps Tailwind typography on its current version
-while using the patched compatible 6.x parser. Revisit it when typography updates its
-own dependency; do not remove it without repeating the audit and rendering checks.
+Tailwind typography uses an override for the patched 7.x selector parser.
+SVGO 4.1.0 needs scoped overrides for css-select 7 and css-what 8.1 to pull in
+patched selector parsing and domutils. Revisit these overrides when updating
+their parent packages. Repeat the audit, build and SVG optimisation checks.
